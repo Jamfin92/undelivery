@@ -1,5 +1,6 @@
 import { Map, AdvancedMarker, Pin, useMap } from '@vis.gl/react-google-maps';
-import { useEffect, useRef } from 'react';
+import type { MapMouseEvent } from '@vis.gl/react-google-maps';
+import { useEffect, useRef, useCallback } from 'react';
 import { useMapsLibrary } from '@vis.gl/react-google-maps';
 import { MAP_ID } from '../constants';
 import type { Destination } from '../types';
@@ -9,9 +10,11 @@ interface MapViewProps {
   userPosition: { lat: number; lng: number };
   destination: Destination | null;
   route: google.maps.DirectionsResult | null;
+  isDroppedPin?: boolean;
+  onMapClick?: (lat: number, lng: number) => void;
 }
 
-export function MapView({ center, userPosition, destination, route }: MapViewProps) {
+export function MapView({ center, userPosition, destination, route, isDroppedPin, onMapClick }: MapViewProps) {
   const map = useMap();
   const routesLib = useMapsLibrary('routes');
   const rendererRef = useRef<google.maps.DirectionsRenderer | null>(null);
@@ -52,6 +55,14 @@ export function MapView({ center, userPosition, destination, route }: MapViewPro
     map.fitBounds(bounds, { top: 80, bottom: 80, left: 40, right: 40 });
   }, [map, destination, userPosition]);
 
+  const handleClick = useCallback(
+    (e: MapMouseEvent) => {
+      if (!onMapClick || !e.detail.latLng) return;
+      onMapClick(e.detail.latLng.lat, e.detail.latLng.lng);
+    },
+    [onMapClick]
+  );
+
   return (
     <Map
       defaultCenter={center}
@@ -60,6 +71,7 @@ export function MapView({ center, userPosition, destination, route }: MapViewPro
       gestureHandling="greedy"
       disableDefaultUI={false}
       style={{ width: '100%', height: '100%' }}
+      onClick={handleClick}
     >
       <AdvancedMarker position={userPosition} title="You are here">
         <Pin background="#3b82f6" borderColor="#1d4ed8" glyphColor="#fff" />
@@ -70,7 +82,11 @@ export function MapView({ center, userPosition, destination, route }: MapViewPro
           position={{ lat: destination.lat, lng: destination.lng }}
           title={destination.name}
         >
-          <Pin background="#22c55e" borderColor="#16a34a" glyphColor="#fff" />
+          {isDroppedPin ? (
+            <Pin background="#f97316" borderColor="#ea580c" glyphColor="#fff" />
+          ) : (
+            <Pin background="#22c55e" borderColor="#16a34a" glyphColor="#fff" />
+          )}
         </AdvancedMarker>
       )}
     </Map>

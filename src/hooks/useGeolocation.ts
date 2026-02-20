@@ -20,7 +20,7 @@ export function useGeolocation(): GeolocationState {
       return;
     }
 
-    navigator.geolocation.getCurrentPosition(
+    const watchId = navigator.geolocation.watchPosition(
       (pos) => {
         setState({
           position: { lat: pos.coords.latitude, lng: pos.coords.longitude },
@@ -29,10 +29,18 @@ export function useGeolocation(): GeolocationState {
         });
       },
       (err) => {
-        setState({ position: DEFAULT_CENTER, loading: false, error: err.message });
+        setState((prev) => ({
+          position: prev.loading ? DEFAULT_CENTER : prev.position,
+          loading: false,
+          error: err.message,
+        }));
       },
       { enableHighAccuracy: true, timeout: 10000 }
     );
+
+    return () => {
+      navigator.geolocation.clearWatch(watchId);
+    };
   }, []);
 
   return state;

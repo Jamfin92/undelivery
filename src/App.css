@@ -2,6 +2,7 @@
   --green: #22c55e;
   --green-dark: #16a34a;
   --amber: #f59e0b;
+  --orange: #f97316;
   --blue: #3b82f6;
   --bg: #fafaf9;
   --card-bg: #ffffff;
@@ -279,6 +280,244 @@
 
 .trip-history__dot {
   opacity: 0.4;
+}
+
+/* ── Route info walking state ── */
+.route-info--walking {
+  border-left: 4px solid var(--orange);
+}
+
+.route-info__walking-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  background: #fff7ed;
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.route-info__walking-icon {
+  font-size: 1.5rem;
+  animation: walk-bounce 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes walk-bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+.route-info__walking-text {
+  font-size: 0.9375rem;
+}
+
+/* ── Order preparing overlay ── */
+.order-preparing {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 32px 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: fade-in 0.3s ease-out;
+}
+
+.order-preparing__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.order-preparing__icon {
+  font-size: 3rem;
+  animation: pulse-icon 1s ease-in-out infinite;
+}
+
+@keyframes pulse-icon {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.order-preparing__text {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.order-preparing__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.order-preparing__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  animation: dot-pulse 1.2s ease-in-out infinite;
+}
+
+.order-preparing__dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.order-preparing__dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* ── Pickup success modal ── */
+.pickup-success {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 24px;
+  animation: fade-in 0.3s ease-out;
+}
+
+.pickup-success__card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 40px 32px 32px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pickup-success__food-tray {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 20px 16px 12px;
+  background: #fef3c7;
+  border-radius: 16px;
+  position: relative;
+}
+
+.pickup-success__food-tray::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  background: #d97706;
+  border-radius: 2px;
+}
+
+.pickup-success__food {
+  font-size: 3rem;
+  display: inline-block;
+  animation: food-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.pickup-success__food--burger {
+  animation-delay: 0.1s;
+}
+
+.pickup-success__food--fries {
+  animation-delay: 0.25s;
+  font-size: 2.5rem;
+}
+
+.pickup-success__food--drink {
+  animation-delay: 0.4s;
+}
+
+@keyframes food-bounce {
+  0% { transform: translateY(-40px) scale(0); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.pickup-success__heading {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+
+.pickup-success__subtext {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.pickup-success__stats {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.pickup-success__stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 6px;
+  background: var(--bg);
+  border-radius: 8px;
+}
+
+.pickup-success__stat-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.pickup-success__stat-value--savings {
+  color: var(--green);
+}
+
+.pickup-success__stat-label {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pickup-success__btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--green);
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.pickup-success__btn:hover {
+  background: var(--green-dark);
+}
+
+.pickup-success__btn:active {
+  transform: scale(0.98);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(30px) scale(0.95); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
 }
 
 /* ── Responsive ── */
